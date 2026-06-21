@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# mahesh-portfolio
 
-## Getting Started
+Personal site for **Mahesh Dilip** — Founding AI Engineer. A minimal, editorial-dark
+portfolio with a WebGL hero and an "ask me anything" AI assistant trained on my work.
 
-First, run the development server:
+**Live:** _(deploying)_
+
+## Highlights
+
+- **AI assistant** — a streaming [Claude](https://www.anthropic.com/) RAG chat (`/api/chat`)
+  grounded in a structured knowledge base of my experience and projects.
+- **WebGL hero** — a generative point-field built with Three.js / React Three Fiber.
+- **Editorial design** — Fraunces / Hanken Grotesk / JetBrains Mono, ink + warm cream
+  + a single acid-lime signal color. Motion via Framer Motion.
+
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Three.js ·
+`@react-three/fiber` · Framer Motion · Anthropic SDK.
+
+## Local development
 
 ```bash
+npm install
+cp .env.example .env.local   # add your ANTHROPIC_API_KEY to enable the chat
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site runs without a key — the chat just shows an "email me instead" fallback
+until `ANTHROPIC_API_KEY` is set.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All site content lives in [`src/content/profile.ts`](src/content/profile.ts) — a single
+source of truth that feeds both the page and the AI assistant's knowledge base.
